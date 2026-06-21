@@ -1,0 +1,33 @@
+# 비전공자용 표시명 매핑 — 화면/리포트는 실제 컬럼명 대신 여기 값을 쓴다.
+columns:
+  lot_id: 생산 묶음
+  wafer_id: 원판
+  zone: 원판 위치
+  test_item: 테스트 항목
+  temperature: 테스트 온도
+  voltage: 테스트 전압
+  tester_id: 테스트 장비
+  retest_result: 재검사 결과
+values:
+  Center: 가운데
+  Middle: 중간
+  Edge: 가장자리
+  Read: 읽기
+  Write: 쓰기
+  Retention: 데이터 유지
+  Leakage: 누설
+
+# 증거 변수 표시명 (Evidence Trace 패널용)
+evidence:
+  lot_lift: 생산묶음 불량률 상승
+  wafer_lift: 원판 불량률 상승
+  edge_lift: Edge(가장자리) 집중
+  tester_lift: 특정 장비 불량률 상승
+  temp_voltage_lift: 고온·저전압 조건 상승
+  retention_fail_ratio: Retention Fail 비중
+  fail_code_diversity: Fail Code 분산도
+  retest_pass_ratio: 재검사 Pass 전환율
+  retest_fail_ratio: 재검사 후 Fail 반복
+  dq_line_lift: DQ 라인 집중
+  socket_lift: 소켓 집중
+  channel_lift: 채널 집중

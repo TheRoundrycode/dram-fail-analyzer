@@ -1,0 +1,28 @@
+# 분석 판정 임계값 — 코드 하드코딩 금지. 값 조정은 여기서만.
+baseline_fail_rate: 3.0     # 기준(정상 수준) 불량률 %
+min_sample: 30              # 조건별 최소 표본 수. 미만이면 '판단 불가' 경고
+trend_spike_ratio: 1.5      # 전일 대비 이 배수 이상 상승 시 급증 표시
+recurrence_multiple: 2.0    # 평균 대비 이 배수 이상이면 재발 경고 (Phase 3)
+interaction:                # Interaction Score 해석 (Phase 3)
+  weak: 1.2
+  complex: 1.5
+  strong: 2.0
+io:                         # I/O·접점 이상 후보 (Phase 4)
+  lift_high: 1.2            # 특정 경로(DQ/Socket/Channel) lift 이 이상이면 신호로 카운트
+  retest_pass_high: 0.4    # 재검사 Pass 전환율 이 이상이면 접촉/노이즈 신호
+retest:                     # Retest Transition Matrix (강화 A2) — %단위
+  pass_high: 50            # Fail→Pass 전환율 이 이상이면 접촉/노이즈 후보
+  fail_high: 70            # Fail→Fail 지속율 이 이상이면 제품/조건/공정성 후보
+wafer:                      # Wafer Map 공간 패턴 (강화 A3)
+  grid_n: 14               # die_x/die_y 를 NxN 격자로 비닝(히트맵 해상도)
+  min_cell: 20             # 셀/라인 최소 표본(미만 판단 보류)
+  edge_ratio: 2.0          # Edge 불량률 ≥ Center×이 값 → 가장자리 편차 후보
+  line_lift: 1.5           # 특정 X/Y 라인 불량률 lift 이 이상 → 핸들링/Probe 후보
+  cluster_lift: 2.0        # 특정 셀 lift 이 이상 → 국소 Cluster 후보
+confounding:                # Confounding Check (강화 A4) — 직접표준화 보정 lift 해석
+  keep: 0.8                # 보정 lift ≥ 단순 lift×keep → 신호 유지(단독 가능)
+  independent: 1.3         # 보정 lift 이 이상이면 독립 신호로 간주
+  collapsed: 1.15          # 보정 lift 이 이하로 무너지면 교란변수로 설명(혼재)
+spc:                        # SPC p-chart (강화 A6)
+  sigma: 3                 # 관리한계 ±zσ (3σ 관례)
+  run: 3                   # N일 연속 상승 시 특수 원인 후보(런 룰)

@@ -1,0 +1,28 @@
+# 재발 감시 룰 (PDF §13.4). 표 주도 — 행 추가만으로 룰 확장(코드 수정 불필요).
+# metric: monitor._metrics()가 계산하는 지표명 / op: 비교 / threshold: 기준값.
+recurrence:
+  - id: lot_high
+    metric: lot_max_lift
+    op: ">="
+    threshold: 2.0
+    message: 특정 생산 묶음 불량률이 평균의 2배 이상
+  - id: edge_center
+    metric: edge_vs_center
+    op: ">="
+    threshold: 2.0
+    message: Edge 불량률이 Center의 2배 이상
+  - id: retention_share
+    metric: retention_ratio
+    op: ">="
+    threshold: 0.5
+    message: Retention Fail 비중이 50% 이상
+  - id: tester_high
+    metric: tester_max_lift
+    op: ">="
+    threshold: 2.0
+    message: 특정 Tester 불량률이 평균의 2배 이상
+  - id: trend_up3
+    metric: consecutive_up_days
+    op: ">="
+    threshold: 3
+    message: 3일 연속 불량률 상승

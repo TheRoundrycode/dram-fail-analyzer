@@ -1,0 +1,30 @@
+# 증거 변수 → 원인 가설 가중치 (0 없음·1 낮음·2 중간·3 높음). PDF §11.
+# 값 조정으로 점수 튜닝 — 코드 수정 불필요(하드코딩 금지).
+hypotheses:
+  H1: 제품 동작 마진 부족 가능성
+  H2: 원판 위치 의존성 / 공정 편차 가능성
+  H3: 테스트 장비 / 접촉 문제 가능성
+  H4: 테스트 기준값 / 프로그램 문제 가능성
+  H5: 일시적 측정 노이즈 가능성
+  H6: 복합 원인 가능성
+  H7: I/O·핀·접점 이상 후보
+
+# 증거: {가설코드: 가중치}
+matrix:
+  retention_fail_ratio: {H1: 3, H2: 2, H5: 1}
+  temp_voltage_lift:    {H1: 3, H3: 1}
+  edge_lift:            {H2: 3}
+  lot_lift:             {H2: 2, H1: 1}
+  wafer_lift:           {H2: 2}
+  tester_lift:          {H3: 3, H4: 1, H5: 1}
+  retest_pass_ratio:    {H3: 2, H4: 2, H5: 2}
+  retest_fail_ratio:    {H1: 2, H2: 1}
+  fail_code_diversity:  {H3: 2, H5: 2}
+  dq_line_lift:         {H7: 3, H3: 1}    # Phase 4 (I/O 컬럼 있을 때만)
+  socket_lift:          {H3: 3, H7: 2}    # Phase 4
+  channel_lift:         {H3: 3, H7: 2}    # Phase 4
+
+scoring:
+  lift_cap: 3.0                            # lift strength 정규화 상한(이상은 1.0)
+  conf_factor: {높음: 1.0, 중간: 0.85, 낮음: 0.6}
+  blend: {possibility: 0.6, impact: 0.4}   # 전체 점수 = (가능성·영향도) 가중 × 확신도계수

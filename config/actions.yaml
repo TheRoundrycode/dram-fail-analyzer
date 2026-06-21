@@ -1,0 +1,52 @@
+# 가설 → 해결 가능성 분류(A~E) + 조치 4종 (PDF §12,§13). 표 주도(코드 분기 금지).
+solvability:
+  A: {name: PE 단독 조치 가능, hint: Test Limit 비교·Retest Rule 조정}
+  B: {name: PE 즉시 차단 가능, hint: Lot Hold·Screening}
+  C: {name: 협업 필요, hint: 공정·소자·설계·장비팀}
+  D: {name: 현재 판단 불가, hint: 데이터·표본 부족 → 추가 검증}
+  E: {name: PE 단독 근본 해결 불가, hint: 공정·설계 변경 필요}
+
+# 가설코드 → 분류 리스트 + 조치(즉시/추가검증/근본/재발방지)
+map:
+  H1:
+    solvability: [C, E]
+    immediate: 고위험 조건 Screening
+    verify: 온도·전압 조건 분리 재검사
+    root: 소자/설계팀에 Margin 데이터 전달
+    prevent: 조건별 불량률 평균 2배 초과 시 경고
+  H2:
+    solvability: [C]
+    immediate: 해당 원판/Lot 추가 검사
+    verify: 가운데-가장자리 비교
+    root: 공정팀에 원판 위치 패턴 전달
+    prevent: Edge 불량률 Center 2배 초과 시 경고
+  H3:
+    solvability: [A, B]
+    immediate: 특정 장비 결과 재확인·교차 측정
+    verify: 다른 Tester 교차 측정
+    root: 장비팀에 Tester 편차 데이터 전달
+    prevent: 특정 Tester 불량률 평균 2배 초과 시 경고
+  H4:
+    solvability: [A]
+    immediate: 테스트 기준값 재확인
+    verify: Test Limit 비교
+    root: 테스트 프로그램·조건 점검
+    prevent: 재검사 Pass 전환율 급등 감시
+  H5:
+    solvability: [D]
+    immediate: 동일 샘플 재측정
+    verify: 재검사 재현성 확인
+    root: 측정 환경·노이즈 점검
+    prevent: 재검사 Pass 전환율 임계 초과 감시
+  H6:
+    solvability: [C, D]
+    immediate: 복합 조건 집중 재검사
+    verify: 조합 조건 분리 검증
+    root: 복합 원인 다부서 공유
+    prevent: 조합 조건 불량률 급증 감시
+  H7:
+    solvability: [A, B, C]
+    immediate: 다른 Socket/Channel 교차 측정
+    verify: DQ라인 재현성·다른 Tester 확인
+    root: I/O·접점 반복 Fail 데이터 전달
+    prevent: Socket/Channel 반복 Fail 시 장비 점검

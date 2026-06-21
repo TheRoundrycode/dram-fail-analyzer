@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.env.*
+*.key
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Node / Web frontend
+web/node_modules/
+web/dist/
+web/.vite/
+web/vite.config.js.timestamp-*
+
+# Generated report outputs (re-creatable)
+data/sample/*.pdf
+data/sample/*.xlsx
+data/sample/*.png
+data/sample/dram_report.*
+
+# Claude tooling (not project source)
+claude-project-kit/
+
+# IDE
+.vscode/
+.idea/
+*.swp
